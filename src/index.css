@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* --- iSkills Brand Palette --- */
+    --saas-bg: #F4F3F8;
+    /* Soft Lavender Grey - Premium Background */
+    --saas-card: #FFFFFF;
+    /* Pure White */
+    --saas-border: #E5E7EB;
+    /* Cool Grey Border */
+
+    --saas-text-primary: #011A35;
+    /* Deep Navy - High Contrast Headings */
+    --saas-text-secondary: #6B7280;
+    /* Cool Gray - Body Text */
+    --saas-text-tertiary: #9CA3AF;
+    /* Gray 400 */
+    --saas-text-inverse: #FFFFFF;
+    /* White */
+
+    --saas-primary: #6B0AF3;
+    /* iSkills Indigo/Purple */
+    --saas-primary-hover: #5537C3;
+    /* Deep Purple */
+    --saas-primary-light: #F3E8FF;
+    /* Purple 50 */
+
+    --saas-success: #28AE60;
+    /* Professional Green */
+    --saas-warning: #F59E0B;
+    /* Amber */
+    --saas-error: #EF4444;
+    /* Red */
+
+    --font-sans: 'Inter', sans-serif;
+  }
+
+  body {
+    background-color: var(--saas-bg);
+    color: var(--saas-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    @apply selection:bg-purple-100 selection:text-purple-900;
+  }
+}
+
+@layer components {
+  .card {
+    background-color: var(--saas-card);
+    border: 1px solid var(--saas-border);
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    @apply transition-all duration-200;
+  }
+
+  .card:hover {
+    box-shadow: 0 10px 15px -3px rgba(107, 10, 243, 0.05), 0 4px 6px -2px rgba(107, 10, 243, 0.03);
+    /* Purple Glow */
+    border-color: #D8B4FE;
+    /* Purple 300 */
+    transform: translateY(-1px);
+  }
+
+  .btn-gradient-primary {
+    background: linear-gradient(90deg, #9042FF 0%, #6B0AF3 100%);
+    color: white;
+    @apply shadow-md hover:shadow-lg transition-all duration-200 active:scale-95;
+  }
+
+  .modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .modern-table th {
+    text-align: left;
+    padding: 0.875rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--saas-text-secondary);
+    background-color: transparent;
+    border-bottom: 2px solid #E5E7EB;
+  }
+
+  .modern-table td {
+    padding: 1rem;
+    font-size: 0.875rem;
+    color: var(--saas-text-primary);
+    border-bottom: 1px solid #F3F4F6;
+    vertical-align: middle;
+  }
+
+  .modern-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .modern-table tr:hover td {
+    background-color: #F9FAFB;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer utilities {
+  .input-field {
+    @apply w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm transition-all duration-200 outline-none focus:border-[var(--saas-primary)] focus:ring-1 focus:ring-[var(--saas-primary)] disabled:bg-gray-50 disabled:text-gray-500 placeholder:text-gray-400;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-[#111827] text-white hover:bg-[#1F2937] focus:ring-gray-900 border border-transparent shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 focus:ring-gray-200 shadow-sm;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
